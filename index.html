@@ -10,6 +10,14 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0A1218">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230A1218'/%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%23E6EEF2' stroke-width='2.2'/%3E%3Cpath d='M8 15c2 0 3-4 6-4s4 4 6 4' fill='none' stroke='%237FD1C7' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var c=null;try{c=localStorage.getItem('cm_consent');}catch(e){}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+if(c==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'granted'});}
+gtag('js',new Date());gtag('config','AW-18610897733');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18610897733"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -201,5 +209,25 @@ a{color:#8CC0DE}a:hover{color:#FFFFFF}
 </footer>
 </div>
 <!--/BODY-->
+<div id="cm-consent" role="dialog" aria-live="polite" aria-label="Cookie consent" style="display:none; position:fixed; left:16px; right:16px; bottom:16px; z-index:50; max-width:640px; margin:0 auto; background:#15232C; border:1px solid #31515F; border-radius:18px; padding:18px 20px; font-family:Figtree,system-ui,sans-serif; color:#E6EEF2; box-shadow:0 20px 40px rgba(0,0,0,.4)">
+<p style="margin:0 0 14px; font-size:14px; line-height:1.5; color:#C3D2DB">We use a Google Ads cookie to measure which ads bring people to the app. No health data is involved. <a href="https://continuum-medical.ch/confidentialite">Privacy</a></p>
+<div style="display:flex; gap:10px; flex-wrap:wrap">
+<button id="cm-accept" type="button" style="min-height:44px; padding:0 20px; border-radius:999px; border:0; background:#7FD1C7; color:#0A1218; font:700 14px Figtree,system-ui,sans-serif; cursor:pointer">Accept</button>
+<button id="cm-refuse" type="button" style="min-height:44px; padding:0 20px; border-radius:999px; border:1px solid #31515F; background:transparent; color:#E6EEF2; font:600 14px Figtree,system-ui,sans-serif; cursor:pointer">Refuse</button>
+</div>
+</div>
+<script>
+(function(){
+var b=document.getElementById('cm-consent'),c=null;try{c=localStorage.getItem('cm_consent');}catch(e){}
+function save(v){try{localStorage.setItem('cm_consent',v);}catch(e){}b.style.display='none';}
+if(!c)b.style.display='block';
+document.getElementById('cm-accept').onclick=function(){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'granted'});save('granted');};
+document.getElementById('cm-refuse').onclick=function(){save('denied');};
+document.querySelectorAll('a[href*="apps.apple.com"],a[href*="play.google.com"]').forEach(function(a){
+a.addEventListener('click',function(){gtag('event','conversion',{send_to:'AW-18610897733/aLjkCKqDxs8dEMWGr6pF',value:1.0,currency:'CHF',transport_type:'beacon'});});
+});
+})();
+</script>
+
 </body>
 </html>
